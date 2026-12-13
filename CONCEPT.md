@@ -174,7 +174,13 @@ Example `/mdf.json`:
     "dialect": "commonmark",
     "frontmatter": true
   },
-  "llms_txt": "https://example.com/llms.txt"
+  "llms_txt": "https://example.com/llms.txt",
+  "feed": {
+    "url": "https://example.com/feed.xml",
+    "format": "atom",
+    "websub_hub": "https://pubsubhubbub.appspot.com/",
+    "change_types": ["content_update", "new_page", "pricing_change", "mdf_capability"]
+  }
 }
 ```
 
@@ -529,21 +535,21 @@ This allows agents to make intelligent re-fetch decisions based on change type r
 
 ## Reference Implementations
 
-The reference implementation is a self-hostable Docker image (`bitcryptic/mdf-server`) available on Docker Hub. Source is at `bitcryptic-gw/mdf-reference-server`. It:
+The reference implementation is a self-hostable Docker image (`bitcryptic/mdf-reference-server`) available on Docker Hub. Source is at `bitcryptic-gw/mdf-reference-server`. It:
 
 - Serves markdown natively from a content directory, with HTML rendered dynamically for browser requests
 - Auto-generates `/llms.txt` and `/mdf.json` from site configuration
 - Handles `Accept: text/markdown` content negotiation
 - Integrates x402 payment verification against configurable EVM chains
-- Integrates L402 payment verification against a configurable Lightning node or LSP endpoint
+- Integrates the x402 `exact` Lightning rail (`lnbtc`): invoices are minted over Nostr Wallet Connect and preimages are verified locally
 - Issues and validates bearer tokens for token-access sections
-- Exposes a simple dashboard: fetch counts, earnings by rail, content signal summary
+- Exposes an unauthenticated status dashboard on port 9090 — configured rails, per-section pricing, payment configuration, content signals and feed settings — reachable over Tailscale or an internal network, not the public host
 
 Target stack: Bun + Caddy or standalone Bun HTTP server, Docker image for Unraid/standard Docker deployment, configuration via a single `mdf.yaml`.
 
-A hosted demo site is live at **https://mdf-demo.bitcryptic.com**, demonstrating every payment tier end-to-end. The L402 rail settles real Lightning invoices; the x402 rail is stubbed pending on-chain verification.
+A hosted demo site is live at **https://mdf-demo.bitcryptic.com**. Both settlement rails have settled real payments in production — Lightning `lnbtc` at 1 sat and USDC on Base mainnet at 0.01 — with the first mainnet settlement on 2026-11-13. The token tier has been proven on Base Sepolia, not yet on mainnet.
 
-A reference **client** is at the concept stage: an MCP server that gives any MCP-capable agent runtime the ability to discover `/mdf.json`, negotiate for markdown, evaluate a 402 offer against the token cost of fetching the HTML instead, and pay within an operator-defined budget. The design is documented in `MCP-GATEWAY.md`. It is not built, and MDF does not require a client of any particular shape — see open questions 10 and 11.
+A reference **client** is public at `bitcryptic-gw/mdf-mcp-gateway` (v0.3.1): an MCP server whose one tool, `mdf_fetch`, negotiates for a site's markdown and, with payments enabled, pays a per-fetch x402 v2 `exact` price in USDC. Payments are off by default. Base Sepolia is the default network and Base mainnet is opt-in; confirm-before-pay is the default mode, with auto-pay opt-in; and a payment for the same URL and offer inside the recent-payment window adds a warning to the next quote. `lnbtc` and the token tier are not implemented in the client. The design is documented in `MCP-GATEWAY.md`, and MDF does not require a client of any particular shape — see open questions 10 and 11.
 
 ---
 
