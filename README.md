@@ -61,7 +61,7 @@ A concept document for an MDF reference *client*: an MCP gateway that lets any M
 - [x] Bitcoin Lightning (`exact` / `lnbtc`), with invoices minted over Nostr Wallet Connect and preimages verified locally
 - [x] Atom feed with `mdf:change_type` namespace — live at https://mdf-demo.bitcryptic.com/feed.xml
 - [x] Validator CLI — `bitcryptic-gw/mdf-validator`, v0.3.0, covering spec 0.3.0–0.3.1
-- [ ] Reference client — MDF MCP gateway (`bitcryptic-gw/mdf-mcp-gateway`): a minimal `mdf_fetch` build covering negotiation and free content only, with payments not built
+- [x] Reference client — MDF MCP gateway (`bitcryptic-gw/mdf-mcp-gateway`), v0.3.1: `mdf_fetch` covers negotiation and pays per-fetch x402 v2 `exact` USDC when payments are enabled — off by default, Base Sepolia by default and Base mainnet opt-in. `lnbtc`, the token tier, `mdf_discover`, `mdf_ledger` and the local index are not built
 
 ## Live Demo
 
@@ -125,7 +125,7 @@ The conformance CLI. It fetches a site's `/mdf.json`, validates it against the s
 
 ### mdf-mcp-gateway
 
-The reference client: an MCP server for agent runtimes. The current build implements one tool, `mdf_fetch(url)`, covering content negotiation and the free 200 path — on a 402 it returns the offer unchanged and does not attempt payment. `mdf_discover`, `mdf_ledger`, the local index and payment logic are not built yet.
+The reference client, v0.3.1: an MCP server for agent runtimes. `mdf_fetch(url)` negotiates content and returns the free 200 path; on a 402 it surfaces the offer. With a config file it can also pay a per-fetch x402 v2 `exact` USDC quote — payments are off by default, Base Sepolia is the default network, Base mainnet is opt-in, confirm-before-pay is the default mode, and a recent payment for the same URL and offer warns before a second. `lnbtc`, the token tier, `mdf_discover`, `mdf_ledger` and the local index are not built yet.
 
 → [bitcryptic-gw/mdf-mcp-gateway](https://github.com/bitcryptic-gw/mdf-mcp-gateway)
 
