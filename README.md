@@ -56,7 +56,7 @@ A concept document for an MDF reference *client*: an MCP gateway that lets any M
 - [x] `mdf.schema.json` — JSON Schema for `/mdf.json`, with per-rail pricing and a per-section `access: per_fetch | token` flag
 - [x] `mdf-402.schema.json` — JSON Schema for the x402 v2 402 response body
 - [x] Reference implementation — `bitcryptic/mdf-reference-server` on Docker Hub (`bitcryptic-gw/mdf-reference-server`), server **0.3.0**
-- [x] Demo site — https://mdf-demo.bitcryptic.com — both settlement rails live in production, plus the token tier
+- [x] Demo site — https://mdf-demo.bitcryptic.com — both settlement rails live in production; the token tier is deployed there, with its payment-and-token flow proven on Base Sepolia, not mainnet
 - [x] x402 v2 payment verification, with USDC on Base (`eip155:8453`) settled live on mainnet through x402 v2 facilitators — first settlement 2026-11-13
 - [x] Bitcoin Lightning (`exact` / `lnbtc`), with invoices minted over Nostr Wallet Connect and preimages verified locally
 - [x] Atom feed with `mdf:change_type` namespace — live at https://mdf-demo.bitcryptic.com/feed.xml

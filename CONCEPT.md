@@ -107,7 +107,7 @@ Servers MUST emit an `X-MDF-Version` header on every response the MDF layer hand
 The value is `1`, and it stays `1` in 0.3.0. It identifies the **protocol family** — this content-negotiation protocol — not the specification release, and not the payment protocol. The three version signals are separate and none of them is redundant:
 
 - `X-MDF-Version: 1` — the protocol family, on every MDF response.
-- `extensions.mdf.info.version` on a 402, and `mdf_version` in `/mdf.json` — the precise MDF specification version, e.g. `0.3.0`.
+- `extensions.mdf.info.version` on a 402, and `mdf_version` in `/mdf.json` — the precise MDF specification version, e.g. `0.3.1`.
 - `x402Version: 2` inside a 402 — the payment protocol version, which is what an x402 client keys on.
 
 `X-MDF-Source-Bytes` carries the same value as the `source_bytes` field described under Response Value Signalling, exposed as a header for responses where a body-level field is not appropriate. Earlier drafts of this document showed an `X-MDF-Tokens` header here; it has been removed, because a server cannot produce an authoritative token count for a requesting agent whose tokenizer it does not know. Byte counts are verifiable and tokenizer-independent; token counts are not.
@@ -132,7 +132,7 @@ Example `/mdf.json`:
 
 ```json
 {
-  "mdf_version": "0.3.0",
+  "mdf_version": "0.3.1",
   "site": "https://example.com",
   "pricing": {
     "default": {
@@ -141,19 +141,19 @@ Example `/mdf.json`:
       ]
     },
     "sections": {
-      "/docs/*": { "rails": [] },
-      "/premium/*": {
+      "/docs/**": { "rails": [] },
+      "/premium/**": {
         "rails": [
           { "scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "10000" }
         ]
       },
-      "/micropayment/*": {
+      "/micropayment/**": {
         "rails": [
           { "scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "1000" },
           { "scheme": "exact", "network": "lnbtc:000000000019d6689c085ae165831e93", "asset": "BTC", "amount": "1000" }
         ]
       },
-      "/private/*": {
+      "/private/**": {
         "rails": [
           { "scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "100000000" }
         ],
@@ -300,7 +300,7 @@ x402 v2 defines an extension entry as an object with two required members: `info
 "extensions": {
   "mdf": {
     "info": {
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source_bytes": 48213,
       "expires_at": "2026-11-08T12:00:00Z",
       "price_summary": "0.01 USDC on Base (eip155:8453)"
@@ -577,11 +577,11 @@ The following are explicitly unresolved and intended to drive community discussi
 
 5. **Markdown dialect** — Should MDF specify a markdown dialect (CommonMark, GFM) or remain agnostic? Agents benefit from predictability; authors benefit from flexibility. In practice every current implementation — the reference server, the demo site, and the WordPress plugin — emits CommonMark, and `/mdf.json` already carries a `formats.dialect` field for sites to declare their choice. The open part of this question is now narrower: should CommonMark be the recommended default with `formats.dialect` as the escape hatch, or should the spec stay fully agnostic and rely on the declaration alone?
 
-6. **Human access to paid content** — If `/premium/*` costs $1.00 per agent fetch, how does a human subscriber access it? MDF should not break human auth flows. Possible answer: price applies only to `Accept: text/markdown` requests; human HTML requests use existing auth (cookies, sessions) independently.
+6. **Human access to paid content** — If `/premium/**` costs $1.00 per agent fetch, how does a human subscriber access it? MDF should not break human auth flows. Possible answer: price applies only to `Accept: text/markdown` requests; human HTML requests use existing auth (cookies, sessions) independently.
 
 7. **`.well-known/l402-services` alignment** — 402index.io uses this emerging convention for L402 endpoint autodiscovery. MDF's `/mdf.json` serves a richer version of the same purpose. Should MDF sites also publish a `.well-known/l402-services` document for compatibility with the broader L402 ecosystem, or is `/mdf.json` the canonical MDF discovery mechanism and `.well-known` left to implementors who want dual compatibility?
 
-8. **L402 token format compatibility** — 402index.io classifies L402 tokens by format (V2 TLV binary, V1 binary, V0 libmacaroons text, JSON, or unknown) and checks compatibility with the `lnget` client per BLIP-0026. The MDF reference implementation uses an HMAC-bound JSON token — simpler than libmacaroons, no additional dependencies, sufficient for the reference implementation. Whether MDF should specify or recommend a token format for agent ecosystem interoperability is unresolved. A more compatible format could improve out-of-the-box agent support; the current approach prioritises simplicity and auditability.
+8. **L402 token format compatibility** — 402index.io classifies L402 tokens by format (V2 TLV binary, V1 binary, V0 libmacaroons text, JSON, or unknown) and checks compatibility with the `lnget` client per BLIP-0026. The reference server no longer issues L402 credentials: Lightning is paid through x402 `exact`/`lnbtc`, and the token tier issues an MDF bearer token after an x402 payment. L402 survives only as the optional, non-normative compatibility path described above, which is not implemented in the reference server, so a token-format question now applies to that path alone. Whether MDF should specify or recommend a format for L402 tokens, for interoperability with L402-native clients, is unresolved. A more compatible format could improve out-of-the-box support for that optional path; leaving the choice to each implementor keeps the compatibility layer simple.
 
 9. **Broker/alternate content URL extension** — Should `/mdf.json` support declaring an alternate host where a third party serves a site's markdown on its behalf (e.g. a broker or CDN-like intermediary)? Pre-declaring the alternate `content_url` in `/mdf.json` solves *origin* trust (the redirect target is named by the same domain serving the discovery document, inheriting its DNS/TLS trust) but not *content integrity* once the markdown is fetched from the third party. Two non-exclusive approaches are under consideration: the broker signs the markdown payload (or its hash) with a key whose pubkey is pre-declared in `/mdf.json`, reusing the same attested-signing pattern used elsewhere for payment verification — the stronger guarantee, requiring key management on the broker's side; or content-hash pinning, where `/mdf.json` declares a hash of the current content and the agent checks the fetched markdown against it — simpler, but freshness-coupled to the origin keeping the hash current rather than an independent authority. Neither has been adopted; this extension has not been built.
 

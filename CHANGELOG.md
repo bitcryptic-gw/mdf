@@ -6,6 +6,10 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+### Fixed — schema
+
+- **`mdf.schema.json` compiles under ajv strict mode.** The token-access conditional and the rail conditionals now declare the types strict mode requires — `object` for `auth`, `pricing` and `sections`, `array` for `rails`, `string` for `network` and `asset` — and the `auth` branch names the `endpoint` property it requires. Accept/reject verdicts are unchanged: every added type was already implied by the surrounding schema. Example version strings move to `0.3.1`.
+
 ## [0.3.1] - 2026-11-11 — **non-breaking**
 
 A rail whose `scheme` is not `exact` can now be declared. The change only loosens the schemas: every 0.3.0-conformant document and 402 body is still conformant, and nothing 0.3.0 accepted is now rejected. Vikunja #68 (spec) and #69 (validator).
