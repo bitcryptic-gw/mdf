@@ -55,7 +55,7 @@ A concept document for an MDF reference *client*: an MCP gateway that lets any M
 - [x] Specification at **0.3.1** — the x402 v2 hard cut: a 402 body is an x402 v2 `PaymentRequired` object, with MDF's own fields under `extensions.mdf`, mirrored base64 in the `PAYMENT-REQUIRED` header
 - [x] `mdf.schema.json` — JSON Schema for `/mdf.json`, with per-rail pricing and a per-section `access: per_fetch | token` flag
 - [x] `mdf-402.schema.json` — JSON Schema for the x402 v2 402 response body
-- [x] Reference implementation — `bitcryptic/mdf-reference-server` on Docker Hub (`bitcryptic-gw/mdf-reference-server`), server **0.3.0**
+- [x] Reference implementation — `bitcryptic/mdf-reference-server` on Docker Hub (`bitcryptic-gw/mdf-reference-server`), server **0.3.2**
 - [x] Demo site — https://mdf-demo.bitcryptic.com — both settlement rails live in production; the token tier is deployed there, with its payment-and-token flow proven on Base Sepolia, not mainnet
 - [x] x402 v2 payment verification, with USDC on Base (`eip155:8453`) settled live on mainnet through x402 v2 facilitators — first settlement 2026-11-13
 - [x] Bitcoin Lightning (`exact` / `lnbtc`), with invoices minted over Nostr Wallet Connect and preimages verified locally
@@ -107,7 +107,7 @@ The project site: [markdownfirst.com](https://markdownfirst.com).
 
 ### mdf-reference-server
 
-The reference implementation of this specification, live at [mdf-demo.bitcryptic.com](https://mdf-demo.bitcryptic.com). Server 0.3.0: markdown by content negotiation, `/mdf.json` and `/llms.txt`, priced content over x402 v2 on both rails, and a bearer-token tier.
+The reference implementation of this specification, live at [mdf-demo.bitcryptic.com](https://mdf-demo.bitcryptic.com). Server 0.3.2: markdown by content negotiation, `/mdf.json` and `/llms.txt`, priced content over x402 v2 on both rails, and a bearer-token tier.
 
 → [bitcryptic-gw/mdf-reference-server](https://github.com/bitcryptic-gw/mdf-reference-server)
 

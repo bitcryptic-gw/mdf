@@ -47,7 +47,7 @@
   "extensions": {
     "mdf": {
       "info": {
-        "version": "0.3.0",
+        "version": "0.3.1",
         "source_bytes": 2040,
         "expires_at": "2026-11-08T12:05:00Z",
         "price_summary": "0.001 USDC on Base (eip155:8453), or 1 satoshi (0.00000001 BTC) over Lightning"

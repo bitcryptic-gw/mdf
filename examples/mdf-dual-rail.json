@@ -1,5 +1,5 @@
 {
-  "mdf_version": "0.3.0",
+  "mdf_version": "0.3.1",
   "site": "https://example.com",
   "name": "Example MDF Site (fabricated example)",
   "pricing": {
@@ -27,7 +27,7 @@
           }
         ]
       },
-      "/micropayment/*": {
+      "/micropayment/**": {
         "rails": [
           {
             "scheme": "exact",
