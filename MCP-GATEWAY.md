@@ -1,9 +1,9 @@
 # MDF MCP Gateway — Concept
 
-**Status:** Proposal / design sketch — implementation in progress
+**Status:** Proposal / design sketch — implemented in `bitcryptic-gw/mdf-mcp-gateway` (v0.3.1: negotiation, offer parsing, opt-in USDC payments)
 **Date:** 2026-09-03 (repo line updated 2026-09-16)
 **Repo:** `bitcryptic-gw/mdf` (this design doc) — implementation in `bitcryptic-gw/mdf-mcp-gateway`
-**Relates to:** `CONCEPT.md` (negotiation, 402, Response Value Signalling), `mdf-server/` (reference implementation), the llms.txt 402 thread (prooflines.org)
+**Relates to:** `CONCEPT.md` (negotiation, 402, Response Value Signalling), `mdf-reference-server/` (reference implementation), the llms.txt 402 thread (prooflines.org)
 
 ---
 
@@ -37,7 +37,7 @@ None of these belong in the spec. All of them are required for the spec to be us
 
 The distinction is one of centre of gravity rather than novelty. 402index is a directory with an MCP interface: its product is the listing, and discovery is what it does. What is proposed here is a fetch client whose directory is optional, local, mirrorable, and never in the path of a request — a gateway that works perfectly well against a URL an agent already holds, with no index consulted at all. The two are complementary, and 402index is the obvious first source for an index feed under §5 rather than a competitor to it.
 
-This also connects to open question 7 in `CONCEPT.md` (`.well-known/l402-services` alignment). If MDF sites publish that document for broader 402-ecosystem compatibility, they become discoverable by 402index without any MDF-specific integration, and the feed problem partly solves itself.
+Open question 7 in `CONCEPT.md` (`.well-known/l402-services` alignment) is resolved: MDF does not publish that document, and `/mdf.json` is the canonical discovery document. An index such as 402index can list MDF endpoints by registering them directly or by reading `/mdf.json`; a gateway index feed (§5) can be built the same way.
 
 ## 3. Tool surface
 
@@ -141,7 +141,7 @@ The paid tier is therefore buying quality and determinism, not merely bytes. The
 ## 9. Non-goals
 
 - Not a search engine. `mdf_discover` resolves known resources; it does not rank the web.
-- Not a payment processor. Settlement is x402 / L402 as already specified; the gateway is a client.
+- Not a payment processor. Settlement is x402 v2 as specified (`exact` on eip155 and `exact`/`lnbtc`). A server MAY also emit a non-normative BLIP-0026 L402 challenge for Lightning-native clients (see CONCEPT.md, Optional L402 Compatibility); the gateway does not use it.
 - Not a hosted service. The reference implementation is a container the user runs.
 - Not a replacement for `llms.txt`. Complementary — freetext discovery versus structured negotiation, as argued in the prooflines.org thread.
 
@@ -156,4 +156,4 @@ The paid tier is therefore buying quality and determinism, not merely bytes. The
 
 ## 11. Suggested next step
 
-Question 1 gates everything else. Build the smallest possible `mdf_fetch` — negotiation and 200-path only, no payment, no index, no signer — point it at the live `mdf-server` demo, and measure whether Claude Code and Opencode actually select it over their native fetch, and under which tool descriptions. If they do not, the payment architecture is moot; if they do, the rest of this document is the build order.
+Question 1 gates everything else. Build the smallest possible `mdf_fetch` — negotiation and 200-path only, no payment, no index, no signer — point it at the live `mdf-reference-server` demo, and measure whether Claude Code and Opencode actually select it over their native fetch, and under which tool descriptions. If they do not, the payment architecture is moot; if they do, the rest of this document is the build order.

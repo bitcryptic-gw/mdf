@@ -5,7 +5,7 @@
 **Status:** Draft concept (v0.3.1) · Seeking community feedback  
 **Authors:** Gary Walker / BitCryptic™ · Graham Hall / Slepner  
 **Repo:** `bitcryptic-gw/mdf`  
-**Discussion:** [GitHub Issues]
+**Discussion:** [GitHub Issues](https://github.com/bitcryptic-gw/mdf/issues)
 
 ---
 
@@ -55,7 +55,7 @@ Several initiatives have addressed pieces of this problem, but none provide a co
 
 > **402index.io** is a protocol-agnostic directory of paid APIs across L402, x402, and MPP (Machine Payments Protocol, Stripe/Tempo-facilitated session-based settlement). It indexes and payment-verifies endpoints hourly and exposes an MCP server for agent discovery. It is useful prior art demonstrating real-world demand for the 402 ecosystem and a potential discoverability layer for MDF-enabled sites. MPP is acknowledged here as an emerging rail; MDF's rail-agnostic design accommodates it without spec changes, but it is not currently in scope.
 >
-> 402index.io also uses an emerging convention — `/.well-known/l402-services` — where L402 providers publish a machine-readable JSON document describing their endpoints, pricing, and request schemas for autodiscovery. MDF's `/mdf.json` serves a richer version of this same purpose (adding content signals, feed URL, auth endpoint, and format metadata). Whether MDF sites should also publish a `.well-known/l402-services` document for compatibility with the broader 402 ecosystem is an open question — see Open Question 7.
+> 402index.io also uses an emerging convention — `/.well-known/l402-services` — where L402 providers publish a machine-readable JSON document describing their endpoints, pricing, and request schemas for autodiscovery. MDF will not publish or define `/.well-known/l402-services`: `/mdf.json` is the canonical MDF discovery document (adding content signals, feed URL, auth endpoint, and format metadata), and L402 is an optional, non-normative path. Resolved 2026-12-17 — see Open Question 7.
 
 **RSS/Atom** solved the content freshness problem for human subscribers in the early 2000s — rather than polling pages repeatedly, subscribers watch a feed and receive notifications when content changes. The same problem exists for agents, and the same solution applies. RSS/Atom feeds are near-universally supported and already present on most content sites.
 
@@ -579,7 +579,7 @@ The following are explicitly unresolved and intended to drive community discussi
 
 6. **Human access to paid content** — If `/premium/**` costs $1.00 per agent fetch, how does a human subscriber access it? MDF should not break human auth flows. Possible answer: price applies only to `Accept: text/markdown` requests; human HTML requests use existing auth (cookies, sessions) independently.
 
-7. **`.well-known/l402-services` alignment** — 402index.io uses this emerging convention for L402 endpoint autodiscovery. MDF's `/mdf.json` serves a richer version of the same purpose. Should MDF sites also publish a `.well-known/l402-services` document for compatibility with the broader L402 ecosystem, or is `/mdf.json` the canonical MDF discovery mechanism and `.well-known` left to implementors who want dual compatibility?
+7. **`.well-known/l402-services` alignment** — **Resolved (2026-12-17):** MDF will not publish or define `/.well-known/l402-services`. `/mdf.json` is the canonical MDF discovery document, and L402 is an optional, non-normative path.
 
 8. **L402 token format compatibility** — 402index.io classifies L402 tokens by format (V2 TLV binary, V1 binary, V0 libmacaroons text, JSON, or unknown) and checks compatibility with the `lnget` client per BLIP-0026. The reference server no longer issues L402 credentials: Lightning is paid through x402 `exact`/`lnbtc`, and the token tier issues an MDF bearer token after an x402 payment. L402 survives only as the optional, non-normative compatibility path described above, which is not implemented in the reference server, so a token-format question now applies to that path alone. Whether MDF should specify or recommend a format for L402 tokens, for interoperability with L402-native clients, is unresolved. A more compatible format could improve out-of-the-box support for that optional path; leaving the choice to each implementor keeps the compatibility layer simple.
 

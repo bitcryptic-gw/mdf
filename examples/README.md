@@ -18,7 +18,7 @@ x402 v2 at `x402-foundation/x402` commit `513dd66d2b3eb2388065f9923d81aa496e6260
 |---|---|
 | `402-usdc-base-mainnet.json` | A USDC-only `402 Payment Required` body: x402 `exact` on Base mainnet (`eip155:8453`). Deliberately has **no** `expires_at`, showing that member is optional. |
 | `402-dual-rail-usdc-lightning.json` | A dual-rail 402: USDC on Base mainnet plus BTC over Lightning (`exact` on `lnbtc:000000000019d6689c085ae165831e93`). Carries `expires_at`. |
-| `mdf-dual-rail.json` | The `/mdf.json` for the same site. Its `/micropayment/*` price entry declares exactly the two rails the dual-rail 402 offers, at the same amounts on the same networks. Priced entirely `per_fetch`, so it has **no** `payment` or `auth` block. |
+| `mdf-dual-rail.json` | The `/mdf.json` for the same site. Its `/micropayment/**` price entry declares exactly the two rails the dual-rail 402 offers, at the same amounts on the same networks. Priced entirely `per_fetch`, so it has **no** `payment` or `auth` block. |
 | `mdf-token-tier.json` | A `/mdf.json` with a token-access section: `/private/**` carries `"access": "token"` and the document declares `auth.endpoint`. |
 | `mdf-native-asset-rail.json` | The faithful two-rail ProofLines draft: USDC `exact` plus a native-MON rail under the publisher's own scheme `monad-native-exact`, with `asset: "native"`. From 0.3.1 a non-`exact` scheme defines its own asset identifier; `/mdf.json` carries exactly the string the 402 carries. |
 | `200-paid-usdc-base-mainnet.json` | The decoded `PAYMENT-RESPONSE` header of a paid 200 on the EVM rail (an x402 v2 `SettlementResponse`). |
@@ -29,7 +29,7 @@ together normatively: the `accepts[]` entries a server sends MUST correspond
 one-to-one to the rails `/mdf.json` declares for that path, with identical
 `scheme`, `network`, `asset` and `amount`, minus any degraded rail. These files
 are the worked version of that rule — `mdf-dual-rail.json`'s
-`/micropayment/*` rails (1000 micro-USDC on `eip155:8453`, 1000 millisatoshis on
+`/micropayment/**` rails (1000 micro-USDC on `eip155:8453`, 1000 millisatoshis on
 `lnbtc:…`) are the two entries in `402-dual-rail-usdc-lightning.json`.
 
 ## How each is carried on the wire
