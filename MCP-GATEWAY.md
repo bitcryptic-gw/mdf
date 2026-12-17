@@ -37,7 +37,7 @@ None of these belong in the spec. All of them are required for the spec to be us
 
 The distinction is one of centre of gravity rather than novelty. 402index is a directory with an MCP interface: its product is the listing, and discovery is what it does. What is proposed here is a fetch client whose directory is optional, local, mirrorable, and never in the path of a request — a gateway that works perfectly well against a URL an agent already holds, with no index consulted at all. The two are complementary, and 402index is the obvious first source for an index feed under §5 rather than a competitor to it.
 
-This also connects to open question 7 in `CONCEPT.md` (`.well-known/l402-services` alignment). If MDF sites publish that document for broader 402-ecosystem compatibility, they become discoverable by 402index without any MDF-specific integration, and the feed problem partly solves itself.
+Open question 7 in `CONCEPT.md` (`.well-known/l402-services` alignment) is resolved: MDF does not publish that document, and `/mdf.json` is the canonical discovery document. An index such as 402index can list MDF endpoints by registering them directly or by reading `/mdf.json`; a gateway index feed (§5) can be built the same way.
 
 ## 3. Tool surface
 
